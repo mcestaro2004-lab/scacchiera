@@ -1812,7 +1812,7 @@ function analyse(){
  if(busy){pend=true;w.postMessage('stop');return}
  if(cur.game_over()){const m=cur.in_checkmate();$('sc').textContent=m?(cur.turn()=='w'?'0-1':'1-0'):'½-½';$('fill').style.width=m?(cur.turn()=='w'?'0':'100%'):'50%';$('st').textContent=m?'Scacco matto':'Patta';return}
  if(!on)return
- busy=true;w.postMessage('position fen '+cur.fen());w.postMessage('go depth 24 movetime 10000')}
+ busy=true;w.postMessage('position fen '+cur.fen());w.postMessage('go movetime 15000')}
 function onmsg(t){
  if(t==='uciok'){w.postMessage('setoption name MultiPV value '+multi);w.postMessage('isready')}
  else if(t==='readyok'){ready=true;analyse()}
